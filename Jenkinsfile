@@ -10,6 +10,7 @@ pipeline {
         DB_USER = 'root'
         DB_PASSWORD = 'rootpass'
         DB_NAME = 'gestion_absences'
+        IMAGE = 'ilyassbahjaoui/gestion-absences'
     }
 
     stages {
@@ -48,7 +49,17 @@ pipeline {
 
         stage('Construire l\'image Docker') {
             steps {
-                sh 'docker build -t gestion-absences:${BUILD_NUMBER} .'
+                sh 'docker build -t ${IMAGE}:${BUILD_NUMBER} -t ${IMAGE}:latest .'
+            }
+        }
+
+        stage('Pousser sur Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
+                    sh 'echo $DH_TOKEN | docker login -u $DH_USER --password-stdin'
+                    sh 'docker push ${IMAGE}:${BUILD_NUMBER}'
+                    sh 'docker push ${IMAGE}:latest'
+                }
             }
         }
     }
@@ -56,6 +67,7 @@ pipeline {
     post {
         always {
             sh 'docker rm -f ci-db || true'
+            sh 'docker logout || true'
         }
     }
 }
