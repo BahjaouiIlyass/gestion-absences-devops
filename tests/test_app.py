@@ -55,3 +55,9 @@ def test_creation_departement_invalide(client):
     r = client.post("/api/departements", json={"nom": "", "specialite": ""})
     assert r.status_code == 400
     assert "nom" in r.get_json()["erreurs"]
+
+
+def test_metrics_disponibles(client):
+    r = client.get("/metrics")
+    assert r.status_code == 200
+    assert b"flask_exporter_info" in r.data

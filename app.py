@@ -1,6 +1,6 @@
 # Test du déclenchement automatique
 from datetime import date, datetime
-
+from prometheus_flask_exporter import PrometheusMetrics
 from flask import Flask, jsonify, redirect, request, send_from_directory, session
 from werkzeug.security import check_password_hash
 
@@ -12,6 +12,7 @@ from dao import module_dao
 from dao import element_module_dao
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
+metrics = PrometheusMetrics(app)
 app.secret_key = "change-moi-en-production"   # nécessaire pour la session (cookie signé)
 db.init_db()
 
