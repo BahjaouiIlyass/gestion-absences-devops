@@ -1,3 +1,4 @@
+# Test du déclenchement automatique
 from datetime import date, datetime
 
 from flask import Flask, jsonify, redirect, request, send_from_directory, session
