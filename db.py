@@ -1,3 +1,4 @@
+import os
 from datetime import date, datetime
 from pathlib import Path
 
@@ -6,10 +7,10 @@ from pymysql.constants import CLIENT
 from werkzeug.security import generate_password_hash
 
 # ---- À adapter si besoin (XAMPP : root sans mot de passe par défaut) ----
-DB_HOST = "localhost"
-DB_USER = "root"
-DB_PASSWORD = ""
-DB_NAME = "gestion_absences"
+DB_HOST = os.environ.get("DB_HOST", "localhost")
+DB_USER = os.environ.get("DB_USER", "root")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+DB_NAME = os.environ.get("DB_NAME", "gestion_absences")
 # --------------------------------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent

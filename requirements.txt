@@ -1,2 +1,4 @@
 Flask>=3.0
 pymysql>=1.1
+gunicorn
+prometheus-flask-exporter
