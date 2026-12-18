@@ -10,7 +10,7 @@ from dao import departement_dao as dao
 from dao import filiere_dao
 from dao import module_dao
 from dao import element_module_dao
-#demo
+#ilyass
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 metrics = PrometheusMetrics(app)
 app.secret_key = "change-moi-en-production"   # nécessaire pour la session (cookie signé)
